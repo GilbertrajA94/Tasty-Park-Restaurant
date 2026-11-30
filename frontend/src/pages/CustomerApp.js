@@ -92,8 +92,7 @@ section.s{padding:64px 0}
 .pghead{background:var(--navy);color:#fff;padding:40px 0}
 .pghead h1{font-size:clamp(2.2rem,6vw,3.6rem)}
 .pghead p{color:#c3cde4;margin-top:8px}
-.ord{display:grid;gap:26px;padding:40px 0 64px}
-@media(min-width:900px){.ord{grid-template-columns:1.1fr 1fr;align-items:start}}
+.ord{display:block;padding:40px 0 64px}
 .demo{background:#fff3cd;border:2px dashed var(--or);border-radius:14px;padding:12px 16px;font-weight:700;color:#7a3e00;margin-bottom:16px}
 .line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee3cc}
 .line img{width:56px;height:56px;border-radius:14px;object-fit:cover;background:var(--ye)}
@@ -104,8 +103,8 @@ section.s{padding:64px 0}
 label{display:block;font-weight:700;margin:12px 0 6px}
 input.f,select.f{width:100%;min-height:48px;border-radius:14px;border:2px solid #e3dac6;padding:0 14px;font:inherit;background:#fff}
 .err{color:#b3261e;font-size:.88rem;min-height:1.2em}
-.mini{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));max-height:420px;overflow:auto;padding:4px}
-.mini .card .cb{padding:10px 12px}.mini h3{font-size:.95rem}
+.mini{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));padding:4px}
+.mini .card .cb{padding:14px 16px}.mini h3{font-size:1.05rem}
 .done{text-align:center;padding:30px 10px}
 .done .ok{width:74px;height:74px;border-radius:50%;background:var(--ye);color:var(--navy);display:grid;place-items:center;font-size:2.2rem;margin:0 auto 14px}
 footer{background:var(--navy);color:#c3cde4;padding:44px 0 26px}
@@ -131,7 +130,7 @@ footer a:hover{color:var(--ye)}
    <a href="#order" data-go="order">Order</a>
    <a href="#track" data-go="track">Track Order</a>
    <a href="#contact" data-go="contact">Contact</a>
-   <button class="cartb" data-go="order" aria-label="Cart">🛒 Cart <b id="cc">0</b></button>
+   <button class="cartb" id="topCartBtn" data-go="order" aria-label="Cart">🛒 Cart <b id="cc">0</b></button>
   </nav>
  </div>
 </header>
@@ -222,13 +221,13 @@ footer a:hover{color:var(--ye)}
 </div>
 
 <div class="page" id="p-order">
- <div class="pghead"><div class="wrap"><h1>Order</h1><p>Build your cart and place your order.</p></div></div>
+ <div class="pghead"><div class="wrap"><h1>Order</h1><p>Add items to your cart and tap Cart at the top right to checkout.</p></div></div>
  <div class="wrap ord">
   <div>
-   <h2 style="font-size:1.6rem;margin-bottom:12px">Add items</h2>
+   <h2 style="font-size:1.6rem;margin-bottom:16px">Add items</h2>
    <div class="mini" id="mini"></div>
   </div>
-  <div class="box" id="cartBox"></div>
+  <div class="box" id="cartBox" style="display:none;margin-top:32px"></div>
  </div>
 </div>
 
@@ -440,6 +439,7 @@ function go(p){
 }
 document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(a.getAttribute('data-go'))});
 $('#burger').onclick=function(){var o=$('#nav').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+$('#topCartBtn').onclick=function(){var cb=$('#cartBox');cb.style.display=cb.style.display==='none'?'block':'none';if(cb.style.display==='block')setTimeout(function(){cb.scrollIntoView({behavior:'smooth'})},50)};
 
 var TS=['Order received','Confirmed','Preparing','Ready','Out for delivery','Delivered'],TI={Pending:0,Accepted:1,Preparing:2,Ready:3,'Out for Delivery':4,Delivered:5};
 function renderTrack(){var inp=$('#tid');if(!inp||!$('#p-track').classList.contains('show'))return;if(!inp.value)inp.value=LSB.getItem('tp_last')||'';var id=inp.value.trim().toUpperCase(),r=$('#tres');if(!id){r.innerHTML='<p class="empty">Place an order, then track it here.</p>';return}
