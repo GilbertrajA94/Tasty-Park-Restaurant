@@ -10,22 +10,19 @@
   margin: 0;
 }
 
-html, body, #root {
-  height: 100%;
-}
-
 .demo-shell {
   font: 15px system-ui, Segoe UI, Roboto, sans-serif;
   background: #e9e2d0;
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  min-height: 100vh;
+  width: 100%;
 }
 
 .demo-header {
   background: var(--n);
   color: #fff;
-  padding: 8px 12px;
+  padding: 8px 16px;
   display: flex;
   gap: 10px;
   align-items: center;
@@ -71,22 +68,25 @@ html, body, #root {
 
 #stage {
   flex: 1;
-  min-height: 0;
+  min-height: calc(100vh - 56px);
   position: relative;
   padding: 0;
+  width: 100%;
 }
 
 .pane {
   display: none;
-  height: 100%;
+  width: 100%;
+  min-height: calc(100vh - 56px);
   min-width: 0;
 }
 
 iframe {
   width: 100%;
-  height: 100%;
+  height: calc(100vh - 56px);
   border: 0;
   background: #fff;
+  display: block;
 }
 
 [data-m="cust"] #p-cust,
@@ -97,24 +97,26 @@ iframe {
 
 [data-m="del"] #p-del {
   max-width: 420px;
-  margin: 0 auto;
+  margin: 12px auto;
   box-shadow: 0 0 0 8px var(--n), 0 10px 40px #0006;
   border-radius: 6px;
-  height: calc(100% - 24px);
-  margin-top: 12px;
+  height: calc(100vh - 80px);
 }
 
 [data-m="all"] {
   display: flex;
   gap: 6px;
   padding: 6px;
+  height: calc(100vh - 56px);
 }
 
 [data-m="all"] .pane {
   display: block;
   flex: 1;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
   border-radius: 8px;
-  overflow: hidden;
   box-shadow: 0 2px 10px #0003;
 }
 
@@ -126,7 +128,7 @@ iframe {
   position: fixed;
   inset: 0;
   background: #000a;
-  z-index: 9;
+  z-index: 99;
   display: none;
   place-items: center;
   padding: 12px;
@@ -144,6 +146,7 @@ iframe {
   max-height: 90vh;
   overflow: auto;
   line-height: 1.5;
+  color: #14213d;
 }
 
 .md h2 {

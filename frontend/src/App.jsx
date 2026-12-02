@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { customerHtml } from './pages/CustomerApp';
+import CustomerApp from './pages/CustomerApp';
 import { adminHtml } from './pages/AdminApp';
 import { deliveryHtml } from './pages/DeliveryApp';
 import './App.css';
@@ -13,14 +13,13 @@ function injectShim(rawHtml) {
 export default function App() {
   const [mode, setMode] = useState('cust');
   const [showGuide, setShowGuide] = useState(false);
+  const [resetKey, setResetKey] = useState(0);
 
-  const custRef = useRef(null);
   const admRef = useRef(null);
   const delRef = useRef(null);
   const dbRef = useRef({});
 
   const loadFrames = () => {
-    if (custRef.current) custRef.current.srcdoc = injectShim(customerHtml);
     if (admRef.current) admRef.current.srcdoc = injectShim(adminHtml);
     if (delRef.current) delRef.current.srcdoc = injectShim(deliveryHtml);
   };
@@ -34,13 +33,14 @@ export default function App() {
     });
 
     const ping = (src, k) => {
-      [custRef.current, admRef.current, delRef.current].forEach((f) => {
+      [admRef.current, delRef.current].forEach((f) => {
         try {
           if (f && f.contentWindow && f.contentWindow !== src) {
             f.contentWindow.dispatchEvent(new CustomEvent('tpsync', { detail: k }));
           }
         } catch (e) {}
       });
+      window.dispatchEvent(new CustomEvent('tpsync', { detail: k }));
     };
 
     window.TPBUS = {
@@ -79,6 +79,7 @@ export default function App() {
         localStorage.removeItem(k);
       } catch (e) {}
     });
+    setResetKey((k) => k + 1);
     loadFrames();
   };
 
@@ -86,7 +87,7 @@ export default function App() {
     <div className="demo-shell">
       <header className="demo-header">
         <div className="lg">
-          TASTY <b>PARK</b> · Demo
+          TASTY <b>PARK</b> ·
         </div>
         <div className="tabs">
           <button className={mode === 'cust' ? 'on' : ''} onClick={() => setMode('cust')}>
@@ -110,7 +111,7 @@ export default function App() {
 
       <main id="stage" data-m={mode}>
         <div className="pane" id="p-cust">
-          <iframe ref={custRef} id="f-cust" title="Customer website" />
+          <CustomerApp key={resetKey} />
         </div>
         <div className="pane" id="p-adm">
           <iframe ref={admRef} id="f-adm" title="Admin dashboard" />

@@ -141,3 +141,7 @@ function sync(){if(!me)return;var d=rd();if(!d)return;
 window.addEventListener('tpsync',sync);setInterval(sync,2000);draw();
 })();
 </script></body></html>`;
+
+
+
+
